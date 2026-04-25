@@ -1,0 +1,51 @@
+.frog {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Shore variant: sit inline next to the shore label instead of poking above
+   the shore (which gets clipped by the river container's overflow). */
+.onShore {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: 48px;
+  height: 48px;
+  z-index: 2;
+}
+.jumping .svg {
+  animation: bounce 500ms ease-out;
+}
+.falling .svg {
+  animation: fall 500ms ease-in forwards;
+}
+.returning .svg {
+  animation: come-back 450ms ease-out;
+}
+@keyframes bounce {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-18px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(120px) rotate(-200deg); opacity: 0; }
+}
+@keyframes come-back {
+  0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+  60% { transform: translateY(-6px) scale(1.06); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}

@@ -1,0 +1,33 @@
+.root {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--card);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+}
+.option {
+  min-width: 32px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-display, inherit);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--brand-primary-text, #2d6a0a);
+  line-height: 1;
+  transition: background-color 120ms ease;
+}
+.option:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.selected {
+  background: #c6efa1;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+}
+.selected:hover {
+  background: #b9e891;
+}

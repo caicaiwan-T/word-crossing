@@ -1,0 +1,126 @@
+.pad {
+  position: relative;
+  width: 120px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  isolation: isolate;
+  --pad-light: #6bc73a;
+  --pad-shadow: #3e8a22;
+  --pad-vein: rgba(0, 0, 0, 0.35);
+}
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 0 6px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Target pad (unused by current component but kept for compat) */
+.target {
+  --pad-light: #ffd54a;
+  --pad-shadow: #c49400;
+  --pad-vein: rgba(0, 0, 0, 0.25);
+}
+.target .text {
+  color: #3c3c3c;
+  text-shadow: none;
+}
+.target::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 217, 0, 0.7);
+  animation: ring-pulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1);   opacity: 0.7; }
+  50%       { transform: scale(1.07); opacity: 0.35; }
+}
+
+/* Typed-prefix highlight: yellow characters */
+.match {
+  color: #ffd900;
+  text-shadow: 0 0 6px rgba(255, 217, 0, 0.6), 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Two-line layout */
+.twoLine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.sub {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.01em;
+}
+
+/* Frog-here pad: raise above siblings so two-line text isn't clipped */
+.frogHere {
+  z-index: 3;
+}
+
+/* Active pad (round 3): turn blue and pulse scale */
+.active {
+  --pad-light: #5ec6f2;
+  --pad-shadow: #1b85b0;
+  --pad-vein: rgba(0, 0, 0, 0.28);
+}
+.active .shape {
+  animation: active-scale 0.8s ease-in-out infinite alternate;
+}
+@keyframes active-scale {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+.done {
+  --pad-light: #4f9a28;
+  --pad-shadow: #2e6815;
+  --pad-vein: rgba(0, 0, 0, 0.28);
+}
+.done .shape { opacity: 1; }
+.dim .shape { opacity: 1; }
+.dim .text { opacity: 1; }
+
+.clickable { cursor: pointer; }
+.clickable:hover .shape {
+  filter: brightness(1.08);
+}
+.clickable:focus-visible {
+  outline: none;
+}
+.clickable:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  pointer-events: none;
+}

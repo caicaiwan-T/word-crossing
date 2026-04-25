@@ -1,0 +1,147 @@
+.river {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 64px 1fr 64px;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(800px circle at 50% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #47bfff 0%, #1cb0f6 60%, #0f8fd1 100%);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.water {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 2px,
+      transparent 2px 34px
+    );
+  pointer-events: none;
+  opacity: 0.8;
+}
+.shoreStart,
+.shoreGoal {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, #a4d96c 0%, #7abe3f 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}
+.shoreGoal {
+  gap: 14px;
+  flex-direction: row;
+}
+.shoreStart {
+  flex-direction: row;
+}
+.shoreLabel {
+  color: #2d6a0a;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.goalWord {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #1f4a08;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+.shoreActive .goalWord {
+  background: #ffd900;
+  color: #3c3c3c;
+  box-shadow: 0 0 0 3px rgba(255, 217, 0, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 2;
+  position: relative;
+  padding: 4px 0;
+  min-width: 0;
+  width: 100%;
+}
+.row {
+  position: relative;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  /* Clip horizontally only so the frog can poke up above the pad. */
+  clip-path: inset(-200px 0);
+  min-width: 0;
+  width: 100%;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.rowActive {
+  background: linear-gradient(
+    90deg,
+    rgba(88, 204, 2, 0.0) 0%,
+    rgba(88, 204, 2, 0.28) 8%,
+    rgba(88, 204, 2, 0.28) 92%,
+    rgba(88, 204, 2, 0.0) 100%
+  );
+  box-shadow: inset 0 0 0 2px rgba(88, 204, 2, 0.35);
+}
+.stream {
+  display: flex;
+  width: max-content;
+  /* Infinite loop: translate by exactly 50% so the duplicated half lines up */
+  will-change: transform;
+}
+.streamGroup {
+  display: flex;
+  gap: 28px;
+  padding-right: 28px;
+  flex: 0 0 auto;
+}
+/* Scroll animations are core gameplay, so override the global
+   prefers-reduced-motion reset with !important. */
+/* Scroll animations are core gameplay, so override the global
+   prefers-reduced-motion reset with !important.
+   The duration is tuned by --scroll-mult, set on the .river root. */
+.ltr {
+  animation: scrollLtr calc(25s * var(--scroll-mult, 1)) linear infinite !important;
+  animation-iteration-count: infinite !important;
+}
+.rtl {
+  animation: scrollRtl calc(30s * var(--scroll-mult, 1)) linear infinite !important;
+  animation-iteration-count: infinite !important;
+}
+/* Silent mode: drop the animation entirely so the stream sits at its base
+   transform (0). This guarantees a deterministic visible pad layout instead
+   of freezing mid-scroll at an arbitrary offset. */
+.paused .stream {
+  animation: none !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+/* Peek mode: freeze the scroll at its current position without jumping to 0. */
+.peeking .stream {
+  animation-play-state: paused !important;
+}
+@keyframes scrollLtr {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes scrollRtl {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}

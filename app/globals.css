@@ -1,0 +1,134 @@
+/* Word Crossing — design tokens + base styles.
+   Ported from the K12 Planner Design System (colors_and_type.css). */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap");
+
+:root {
+  /* Brand */
+  --brand-primary: #58cc02;
+  --brand-primary-press: #46a302;
+  --brand-primary-light: #89e219;
+  --brand-primary-text: #2d6a0a;
+
+  /* Accents */
+  --accent-blue: #1cb0f6;
+  --accent-yellow: #ffd900;
+  --accent-orange: #ff9600;
+  --accent-purple: #ce82ff;
+  --accent-red: #ff4b4b;
+
+  /* Neutrals */
+  --background: #f7f7f7;
+  --foreground: #3c3c3c;
+  --card: #ffffff;
+  --card-foreground: #3c3c3c;
+  --muted: #ededed;
+  --muted-foreground: #6f6f6f;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+
+  /* Semantic */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: #ededed;
+  --secondary-foreground: #3c3c3c;
+  --accent: #e8f6d9;
+  --accent-foreground: #3c3c3c;
+  --destructive: var(--accent-red);
+  --destructive-foreground: #ffffff;
+  --ring: var(--brand-primary);
+
+  /* Radii */
+  --radius: 1rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  /* Shadows — the "playful drop" */
+  --shadow-button: 0 2px 0 rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.08);
+
+  /* Type */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(600px circle at 10% 0%, rgba(88, 204, 2, 0.08), transparent 60%),
+    radial-gradient(500px circle at 100% 20%, rgba(28, 176, 246, 0.08), transparent 60%),
+    var(--background);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  line-height: 1.15;
+  margin: 0;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+
+p { margin: 0; line-height: 1.55; }
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+}
+
+.caption {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
