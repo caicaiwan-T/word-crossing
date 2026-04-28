@@ -1,39 +1,43 @@
 "use client";
-import type { RoundNumber } from "@/types/word-crossing";
+import type { Language, RoundNumber } from "@/types/word-crossing";
 import { useEnterKey } from "@/hooks/useEnterKey";
 import { wordGroups } from "@/data/mock-vocabulary";
+import { LANGUAGE_LABEL } from "@/lib/word-crossing/language";
 import { WordStatusList } from "./WordStatusList";
 import styles from "./RoundComplete.module.css";
 
 interface Props {
   round: RoundNumber;
+  language: Language;
   onNext: () => void;
 }
 
-const COPY: Record<
-  RoundNumber,
-  { title: string; subtitle: string; cta: string }
-> = {
-  1: {
-    title: "Round 1 Complete",
-    subtitle: "You spelled every word you saw. Ready for a trickier pond?",
-    cta: "Continue",
-  },
-  2: {
-    title: "Round 2 Complete",
-    subtitle: "Filling in missing letters like a pro. One more pond to cross!",
-    cta: "Continue",
-  },
-  3: {
-    title: "Round 3 Complete",
-    subtitle: "You translated Chinese into English all the way across.",
-    cta: "See result",
-  },
-};
+function buildCopy(
+  language: Language,
+): Record<RoundNumber, { title: string; subtitle: string; cta: string }> {
+  const langName = LANGUAGE_LABEL[language].name;
+  return {
+    1: {
+      title: "Round 1 Complete",
+      subtitle: "You spelled every word you saw. Ready for a trickier pond?",
+      cta: "Continue",
+    },
+    2: {
+      title: "Round 2 Complete",
+      subtitle: "Filling in missing letters like a pro. One more pond to cross!",
+      cta: "Continue",
+    },
+    3: {
+      title: "Round 3 Complete",
+      subtitle: `You translated ${langName} into English all the way across.`,
+      cta: "See result",
+    },
+  };
+}
 
-export function RoundComplete({ round, onNext }: Props) {
+export function RoundComplete({ round, language, onNext }: Props) {
   useEnterKey(onNext);
-  const copy = COPY[round];
+  const copy = buildCopy(language)[round];
   const roundWords = wordGroups[round - 1];
   return (
     <div className={styles.root}>
@@ -45,7 +49,11 @@ export function RoundComplete({ round, onNext }: Props) {
           {copy.cta}
         </button>
       </div>
-      <WordStatusList title={`Round ${round} words`} words={roundWords} />
+      <WordStatusList
+        title={`Round ${round} words`}
+        words={roundWords}
+        language={language}
+      />
     </div>
   );
 }

@@ -1,9 +1,19 @@
 "use client";
+import type { Language } from "@/types/word-crossing";
 import { useEnterKey } from "@/hooks/useEnterKey";
+import { LANGUAGE_LABEL } from "@/lib/word-crossing/language";
+import { LanguagePicker } from "./LanguagePicker";
 import styles from "./StartScreen.module.css";
 
-export function StartScreen({ onStart }: { onStart: () => void }) {
+interface Props {
+  onStart: () => void;
+  language: Language;
+  onLanguageChange: (l: Language) => void;
+}
+
+export function StartScreen({ onStart, language, onLanguageChange }: Props) {
   useEnterKey(onStart);
+  const langName = LANGUAGE_LABEL[language].name;
   return (
     <div className={styles.root}>
       <div className={styles.card}>
@@ -13,6 +23,11 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
           Spell the words to hop from lily pad to lily pad. Three rounds, about
           4 minutes.
         </p>
+        <LanguagePicker
+          value={language}
+          onChange={onLanguageChange}
+          label="Your language (meanings shown in)"
+        />
         <div className={styles.rounds}>
           <div className={styles.round}>
             <span className={styles.roundNum}>1</span>
@@ -29,7 +44,7 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
           <div className={styles.round}>
             <span className={styles.roundNum}>3</span>
             <span>
-              <strong>From Chinese meaning.</strong> No English hint.
+              <strong>From {langName} meaning.</strong> No English hint.
             </span>
           </div>
         </div>

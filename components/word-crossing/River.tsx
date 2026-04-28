@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type {
   BoardDef,
   FrogState,
+  Language,
   RoundNumber,
   VocabItem,
 } from "@/types/word-crossing";
@@ -10,11 +11,13 @@ import { Frog } from "./Frog";
 import { LilyPad } from "./LilyPad";
 import { GOAL_ID, START_ID } from "@/stores/wordCrossingStore";
 import { goalWord } from "@/data/mock-vocabulary";
+import { meaningOf } from "@/lib/word-crossing/language";
 import styles from "./River.module.css";
 
 interface Props {
   board: BoardDef;
   round: RoundNumber;
+  language: Language;
   donePadIds: string[];
   frogPadId: string;
   frogState: FrogState;
@@ -27,10 +30,10 @@ interface Props {
   onPadOffscreen: () => void;
 }
 
-function padDisplay(round: RoundNumber, word: VocabItem): string {
+function padDisplay(round: RoundNumber, word: VocabItem, language: Language): string {
   if (round === 1) return word.word;
   if (round === 2) return word.partial;
-  return word.chinese;
+  return meaningOf(word, language);
 }
 
 // Direction per row, top-to-bottom: top row → left, middle → right, bottom → left.
@@ -39,6 +42,7 @@ const DIRECTION: Record<number, "ltr" | "rtl"> = { 0: "rtl", 1: "ltr", 2: "rtl" 
 export function River({
   board,
   round,
+  language,
   donePadIds,
   frogPadId,
   frogState,
@@ -101,7 +105,7 @@ export function River({
 
       <div className={`${styles.shoreGoal} ${goalActive ? styles.shoreActive : ""}`}>
         <div className={styles.shoreLabel}>Goal</div>
-        <div className={styles.goalWord}>{padDisplay(round, goalWord)}</div>
+        <div className={styles.goalWord}>{padDisplay(round, goalWord, language)}</div>
         {frogPadId === GOAL_ID && <Frog state={frogState} variant="shore" />}
       </div>
 
@@ -133,23 +137,24 @@ export function River({
                         : undefined;
 
                       // Compute main + sub display text
+                      const meaning = meaningOf(word, language);
                       let padText: string;
                       let subText: string | undefined;
                       if (isDone) {
-                        // After landing: show English on top, Chinese below (all rounds)
+                        // After landing: show English on top, native-language meaning below
                         padText = word.word;
-                        subText = word.chinese;
+                        subText = meaning;
                       } else if (peeking && round !== 1) {
-                        // Peek: round 2 shows English+Chinese, round 3 keeps Chinese+English
+                        // Peek: round 2 shows English+meaning, round 3 keeps meaning+English
                         if (round === 2) {
                           padText = word.word;
-                          subText = word.chinese;
+                          subText = meaning;
                         } else {
-                          padText = word.chinese;
+                          padText = meaning;
                           subText = word.word;
                         }
                       } else {
-                        padText = padDisplay(round, word);
+                        padText = padDisplay(round, word, language);
                         subText = undefined;
                       }
 

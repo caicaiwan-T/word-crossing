@@ -4,11 +4,13 @@ export type GameStatus = "start" | "playing" | "round-complete" | "final";
 
 export type FrogState = "idle" | "jumping" | "falling" | "returning";
 
+export type Language = "chinese" | "german" | "french";
+
 export interface VocabItem {
   id: string;
   word: string;
-  chinese: string;
   partial: string;
+  translations: Record<Language, string>;
 }
 
 export interface PadDef {

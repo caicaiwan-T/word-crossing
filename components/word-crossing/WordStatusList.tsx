@@ -1,17 +1,19 @@
 "use client";
 import { useState } from "react";
-import type { VocabItem } from "@/types/word-crossing";
+import type { Language, VocabItem } from "@/types/word-crossing";
 import { mockProgressFor, STATUS_LABEL } from "@/lib/word-crossing/wordStatus";
+import { meaningOf } from "@/lib/word-crossing/language";
 import styles from "./WordStatusList.module.css";
 
 interface Props {
   title: string;
   words: VocabItem[];
+  language: Language;
   selectable?: boolean;
   hint?: string;
 }
 
-export function WordStatusList({ title, words, selectable, hint }: Props) {
+export function WordStatusList({ title, words, language, selectable, hint }: Props) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [added, setAdded] = useState(false);
 
@@ -77,7 +79,7 @@ export function WordStatusList({ title, words, selectable, hint }: Props) {
               <span className={styles.dot} aria-hidden />
               <div className={styles.wordBlock}>
                 <span className={styles.word}>{r.word}</span>
-                <span className={styles.chinese}>{r.chinese}</span>
+                <span className={styles.chinese}>{meaningOf(r, language)}</span>
               </div>
               <span className={styles.meta}>
                 {r.attempts > 0 ? `typed ${r.attempts}×` : "not typed yet"}

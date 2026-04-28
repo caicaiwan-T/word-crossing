@@ -3,6 +3,7 @@ import type {
   BoardDef,
   FrogState,
   GameStatus,
+  Language,
   RoundNumber,
 } from "@/types/word-crossing";
 import { buildBoard } from "@/lib/word-crossing/board";
@@ -46,6 +47,7 @@ interface State {
   attempts: number;
   feedback: "correct" | "wrong" | null;
   speed: Speed;
+  language: Language;
   peeking: boolean;
   gameStartTime: number | null;
   lastElapsedMs: number | null;
@@ -56,6 +58,7 @@ interface Actions {
   startRound: (round: RoundNumber) => void;
   setInput: (v: string) => void;
   setSpeed: (s: Speed) => void;
+  setLanguage: (l: Language) => void;
   submit: () => void;
   padDriftedOff: () => void;
   nextRound: () => void;
@@ -76,6 +79,7 @@ const initial: State = {
   attempts: 0,
   feedback: null,
   speed: "normal",
+  language: "german",
   peeking: false,
   gameStartTime: null,
   lastElapsedMs: null,
@@ -109,10 +113,11 @@ export const useWordCrossing = create<State & Actions>((set, get) => ({
   startGame: () => {
     clearTimers();
     const board = buildBoard(1);
-    const speed = get().speed;
+    const { speed, language } = get();
     set({
       ...initial,
       speed,
+      language,
       status: "playing",
       round: 1,
       board,
@@ -123,10 +128,11 @@ export const useWordCrossing = create<State & Actions>((set, get) => ({
   startRound: (round) => {
     clearTimers();
     const board = buildBoard(round);
-    const { speed, gameStartTime } = get();
+    const { speed, language, gameStartTime } = get();
     set({
       ...initial,
       speed,
+      language,
       status: "playing",
       round,
       board,
@@ -135,6 +141,8 @@ export const useWordCrossing = create<State & Actions>((set, get) => ({
   },
 
   setSpeed: (s) => set({ speed: s }),
+
+  setLanguage: (l) => set({ language: l }),
 
   setInput: (v) => set({ input: v }),
 
@@ -273,7 +281,8 @@ export const useWordCrossing = create<State & Actions>((set, get) => ({
 
   restart: () => {
     clearTimers();
-    set({ ...initial });
+    const { language } = get();
+    set({ ...initial, language });
   },
 }));
 

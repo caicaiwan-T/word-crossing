@@ -47,7 +47,11 @@ export default function WordCrossingPage() {
         </header>
 
         {state.status === "start" && (
-          <StartScreen onStart={() => state.startGame()} />
+          <StartScreen
+            onStart={() => state.startGame()}
+            language={state.language}
+            onLanguageChange={(l) => state.setLanguage(l)}
+          />
         )}
 
         {state.status === "playing" && state.board && (
@@ -55,6 +59,7 @@ export default function WordCrossingPage() {
             <River
               board={state.board}
               round={state.round}
+              language={state.language}
               donePadIds={state.donePadIds}
               frogPadId={state.frogPadId}
               frogState={state.frogState}
@@ -68,6 +73,7 @@ export default function WordCrossingPage() {
             />
             <InputArea
               round={state.round}
+              language={state.language}
               step={state.step}
               input={state.input}
               feedback={state.feedback}
@@ -83,13 +89,18 @@ export default function WordCrossingPage() {
         )}
 
         {state.status === "round-complete" && (
-          <RoundComplete round={state.round} onNext={() => state.nextRound()} />
+          <RoundComplete
+            round={state.round}
+            language={state.language}
+            onNext={() => state.nextRound()}
+          />
         )}
 
         {state.status === "final" && (
           <FinalScreen
             onRestart={() => state.startGame()}
             elapsedMs={state.lastElapsedMs}
+            language={state.language}
           />
         )}
       </div>

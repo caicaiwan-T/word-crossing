@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
-import type { RoundNumber, VocabItem } from "@/types/word-crossing";
+import type { Language, RoundNumber, VocabItem } from "@/types/word-crossing";
+import { LANGUAGE_LABEL, meaningOf } from "@/lib/word-crossing/language";
 import styles from "./InputArea.module.css";
 
 interface Props {
   round: RoundNumber;
+  language: Language;
   step: number;
   input: string;
   feedback: "correct" | "wrong" | null;
@@ -17,25 +19,29 @@ interface Props {
   onPeek: () => void;
 }
 
-const PROMPT: Record<RoundNumber, { step: string; goal: string }> = {
-  1: {
-    step: "Spell any word on the highlighted pads",
-    goal: "Spell the goal word to reach land!",
-  },
-  2: {
-    step: "Fill the missing letter on any highlighted pad",
-    goal: "Fill the missing letter to reach land!",
-  },
-  3: {
-    step: "Type the English for any 中文 on the highlighted pads",
-    goal: "Type the English for the goal 中文 to reach land!",
-  },
-};
+function buildPrompts(language: Language): Record<RoundNumber, { step: string; goal: string }> {
+  const token = LANGUAGE_LABEL[language].promptToken;
+  return {
+    1: {
+      step: "Spell any word on the highlighted pads",
+      goal: "Spell the goal word to reach land!",
+    },
+    2: {
+      step: "Fill the missing letter on any highlighted pad",
+      goal: "Fill the missing letter to reach land!",
+    },
+    3: {
+      step: `Type the English for any ${token} word on the highlighted pads`,
+      goal: `Type the English for the goal ${token} word to reach land!`,
+    },
+  };
+}
 
 type Hint = { kind: "encourage" | "target" | "peek"; text: React.ReactNode };
 
 function buildHint(
   round: RoundNumber,
+  language: Language,
   attempts: number,
   target: VocabItem | null,
   peekAvailable: boolean,
@@ -69,7 +75,7 @@ function buildHint(
       kind: "target",
       text: (
         <>
-          <strong>{target.chinese}</strong> starts with &ldquo;
+          <strong>{meaningOf(target, language)}</strong> starts with &ldquo;
           {target.word[0]}&rdquo; — {target.word.length} letters.
         </>
       ),
@@ -102,6 +108,7 @@ function buildHint(
 
 export function InputArea({
   round,
+  language,
   step,
   input,
   feedback,
@@ -113,6 +120,7 @@ export function InputArea({
   peeking,
   onPeek,
 }: Props) {
+  const PROMPT = useMemo(() => buildPrompts(language), [language]);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!disabled) inputRef.current?.focus();
@@ -125,7 +133,7 @@ export function InputArea({
     return rowWords[Math.floor(Math.random() * rowWords.length)];
   }, [round, step, rowWords.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const hint = buildHint(round, attempts, hintTarget, round !== 1);
+  const hint = buildHint(round, language, attempts, hintTarget, round !== 1);
   const showHint = attempts > 0 && !peeking && hint !== null;
 
   return (

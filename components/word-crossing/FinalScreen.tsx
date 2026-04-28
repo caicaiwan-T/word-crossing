@@ -1,4 +1,5 @@
 "use client";
+import type { Language } from "@/types/word-crossing";
 import { useEnterKey } from "@/hooks/useEnterKey";
 import { formatTime, type RankEntry } from "@/lib/word-crossing/rankings";
 import { mockVocabulary } from "@/data/mock-vocabulary";
@@ -15,9 +16,10 @@ const MOCK_HISTORY: RankEntry[] = [
 interface Props {
   onRestart: () => void;
   elapsedMs: number | null;
+  language: Language;
 }
 
-export function FinalScreen({ onRestart, elapsedMs }: Props) {
+export function FinalScreen({ onRestart, elapsedMs, language }: Props) {
   useEnterKey(onRestart);
 
   const rankings: (RankEntry & { isCurrent?: boolean })[] = [
@@ -77,6 +79,7 @@ export function FinalScreen({ onRestart, elapsedMs }: Props) {
         title="All words · Add to Notebook"
         hint="Review this session's progress, then tap the words you want to save to your notebook."
         words={mockVocabulary}
+        language={language}
         selectable
       />
     </div>
